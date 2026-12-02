@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeoMart - Our Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #0f102e;
+      --navy-hero: #141539;
+      --purple-primary: #3b28cc;
+      --purple-light-bg: #ebe9f9;
+      --purple-btn: #7d73c3;
+      --sidebar-bg: #f1f2f9;
+      --main-bg: #ffffff;
+      --card-img-bg: #f2f2f5;
+      --text-dark: #141526;
+      --text-muted: #6e7185;
+      --border-color: #e2e4ef;
+      --star-gold: #f5b935;
+      --star-gray: #d4d6e0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--main-bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= HEADER & NAVBAR ================= */
+    .top-wrapper {
+      background: radial-gradient(circle at 80% 55%, #372588 0%, #171742 45%, #0e0f2b 100%);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .navbar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #e2e4f0;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 4px;
+    }
+
+    .wishlist-dot {
+      position: absolute;
+      top: 1px;
+      right: 0px;
+      width: 8px;
+      height: 8px;
+      background-color: #d946ef;
+      border-radius: 50%;
+    }
+
+    .login-btn {
+      background-color: rgba(138, 128, 214, 0.55);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 7px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .login-btn:hover {
+      background-color: rgba(138, 128, 214, 0.8);
+    }
+
+    /* ================= HERO BANNER ================= */
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 44px 36px 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      min-height: 205px;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-text h1 {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .hero-text p {
+      font-size: 17px;
+      color: #d5d7eb;
+      font-weight: 400;
+    }
+
+    /* Hero Shopping Bags Graphic */
+    .hero-graphic {
+      position: absolute;
+      right: 25px;
+      bottom: -8px;
+      width: 390px;
+      height: 210px;
+      pointer-events: none;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+
+    .hero-graphic svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 12px 24px rgba(10, 8, 35, 0.65));
+    }
+
+    /* ================= MAIN CONTENT LAYOUT ================= */
+    .main-container {
+      display: flex;
+      flex: 1;
+      width: 100%;
+      background-color: #ffffff;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 280px;
+      min-width: 280px;
+      background-color: var(--sidebar-bg);
+      padding: 32px 24px 48px 36px;
+    }
+
+    .filter-group {
+      margin-bottom: 28px;
+    }
+
+    .filter-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    .filter-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #26283d;
+      transition: background 0.2s;
+      user-select: none;
+    }
+
+    .filter-item:hover {
+      background-color: rgba(59, 40, 204, 0.06);
+    }
+
+    .filter-item.active {
+      background-color: var(--purple-light-bg);
+      font-weight: 600;
+      color: #181738;
+    }
+
+    .custom-checkbox {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid #9da0b5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .filter-item.active .custom-checkbox {
+      background-color: var(--purple-primary);
+      border-color: var(--purple-primary);
+    }
+
+    .custom-checkbox svg {
+      display: none;
+      width: 12px;
+      height: 12px;
+      stroke: #ffffff;
+      stroke-width: 3;
+    }
+
+    .filter-item.active .custom-checkbox svg {
+      display: block;
+    }
+
+    .more-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #26283d;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* Rating Filter Stars */
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 4px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #26283d;
+      transition: background 0.2s;
+    }
+
+    .rating-row:hover,
+    .rating-row.active {
+      background-color: var(--purple-light-bg);
+    }
+
+    .stars-inline {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* ================= RIGHT PRODUCTS AREA ================= */
+    .products-section {
+      flex: 1;
+      padding: 32px 36px 48px 32px;
+      max-width: 1040px;
+    }
+
+    /* Search and Sort Controls */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      max-width: 480px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 16px;
+      color: #6c6f82;
+      width: 18px;
+      height: 18px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      border: 1.5px solid #dcdfec;
+      border-radius: 12px;
+      font-size: 14.5px;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input::placeholder {
+      color: #777a8f;
+    }
+
+    .search-box input:focus {
+      border-color: var(--purple-primary);
+    }
+
+    .sort-box {
+      position: relative;
+    }
+
+    .sort-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #ffffff;
+      border: 1.5px solid #dcdfec;
+      border-radius: 12px;
+      padding: 12px 42px 12px 16px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .sort-select:focus {
+      border-color: var(--purple-primary);
+    }
+
+    .sort-arrow {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #3a3d52;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px 22px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .product-img-wrap {
+      background-color: var(--card-img-bg);
+      border-radius: 16px;
+      aspect-ratio: 1 / 0.96;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      max-width: 82%;
+      max-height: 82%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .card-heart {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1c1e33;
+      transition: transform 0.15s;
+    }
+
+    .card-heart:hover {
+      transform: scale(1.15);
+    }
+
+    .card-heart.liked svg {
+      fill: #e11d48;
+      stroke: #e11d48;
+    }
+
+    .product-price {
+      font-size: 19px;
+      font-weight: 700;
+      color: #141526;
+      margin-bottom: 5px;
+      letter-spacing: -0.3px;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      color: #7c7f94;
+      font-weight: 500;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* ================= PAGINATION ================= */
+    .pagination {
+      margin-top: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      position: relative;
+    }
+
+    .page-nav-arrow {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      color: var(--purple-primary);
+      transition: opacity 0.2s;
+    }
+
+    .page-nav-arrow.disabled {
+      color: #c5c7d9;
+      cursor: default;
+    }
+
+    .page-numbers {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      font-weight: 600;
+      color: #23253a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .page-btn:hover:not(.active) {
+      background-color: #f0effa;
+    }
+
+    .page-btn.active {
+      background-color: var(--purple-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(59, 40, 204, 0.3);
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background-color: #0e0f2b;
+      color: #ffffff;
+      padding: 22px 36px;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .copyright {
+      font-size: 13px;
+      color: #c9cbe0;
+    }
+
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .social-link {
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      opacity: 0.9;
+      transition: opacity 0.2s;
+    }
+
+    .social-link:hover {
+      opacity: 1;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-graphic {
+        width: 280px;
+        opacity: 0.7;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .main-container {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        padding: 24px;
+      }
+      .products-section {
+        padding: 24px;
+      }
+      .hero-graphic {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER & HERO SECTION -->
+  <div class="top-wrapper">
+    <nav class="navbar">
+      <a href="#" class="brand">
+        <!-- NeoMart Bag Icon -->
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>NeoMart</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#" class="active">Shop</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Search" onclick="document.getElementById('searchInput').focus()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn" aria-label="Wishlist" id="headerWishlistBtn" title="View Liked Items">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="wishlist-dot" id="wishlistDot"></span>
+        </button>
+
+        <button class="login-btn" onclick="alert('Login modal placeholder')">Login</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-text">
+        <h1>Our Products</h1>
+        <p>Find what you love</p>
+      </div>
+
+      <!-- 3D Styled Shopping Bags Illustration matching the banner -->
+      <div class="hero-graphic" aria-hidden="true">
+        <svg viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bagBlue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#60a5fa"/>
+              <stop offset="100%" stop-color="#3b28cc"/>
+            </linearGradient>
+            <linearGradient id="bagPink" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f9a8d4"/>
+              <stop offset="50%" stop-color="#d946ef"/>
+              <stop offset="100%" stop-color="#7e22ce"/>
+            </linearGradient>
+            <linearGradient id="bagViolet" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#311068"/>
+            </linearGradient>
+            <linearGradient id="bagPeach" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fbcfe8"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+          </defs>
+          <!-- Back Left Blue Bag -->
+          <path d="M115 95 C115 62, 150 62, 150 95" stroke="#93c5fd" stroke-width="3.5" fill="none"/>
+          <polygon points="95,95 168,85 182,220 82,220" fill="url(#bagBlue)" opacity="0.9"/>
+          <!-- Back Right Tall Purple Bag -->
+          <path d="M265 65 C265 30, 305 30, 305 65" stroke="#c084fc" stroke-width="3.5" fill="none"/>
+          <polygon points="245,65 335,55 355,220 230,220" fill="url(#bagViolet)"/>
+          <!-- Front Left Peach/Pink Bag -->
+          <path d="M160 118 C160 88, 195 88, 195 118" stroke="#f5d0fe" stroke-width="4" fill="none"/>
+          <polygon points="135,118 218,110 230,220 125,220" fill="url(#bagPeach)"/>
+          <!-- Center Main Magenta/Purple Bag -->
+          <path d="M215 88 C215 52, 255 52, 255 88" stroke="#f0abfc" stroke-width="4" fill="none"/>
+          <polygon points="192,88 282,78 298,220 180,220" fill="url(#bagPink)"/>
+          <!-- Side fold shadow -->
+          <polygon points="282,78 308,86 322,220 298,220" fill="#581c87"/>
+          <!-- Right Small Lavender Bag -->
+          <path d="M322 115 C322 88, 352 88, 352 115" stroke="#e9d5ff" stroke-width="3.5" fill="none"/>
+          <polygon points="305,115 375,108 388,220 295,220" fill="url(#bagBlue)"/>
+        </svg>
+      </div>
+    </header>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-container">
+    <!-- LEFT SIDEBAR FILTERS -->
+    <aside class="sidebar">
+      <!-- Categories -->
+      <div class="filter-group">
+        <h2 class="filter-title">Categories</h2>
+        <ul class="filter-list" id="categoryList">
+          <li class="filter-item active" data-category="All Categories">
+            <span class="custom-checkbox">
+              <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>All Categories</span>
+          </li>
+          <li class="filter-item" data-category="Electronics">
+            <span class="custom-checkbox">
+              <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Electronics</span>
+          </li>
+          <li class="filter-item" data-category="Fashion">
+            <span class="custom-checkbox">
+              <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Fashion</span>
+          </li>
+          <li class="filter-item" data-category="Home & Living">
+            <span class="custom-checkbox">
+              <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Home & Living</span>
+          </li>
+          <li class="filter-item" data-category="Beauty & Personal Care">
+            <span class="custom-checkbox">
+              <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Beauty & Personal Care</span>
+          </li>
+          <li class="filter-item" data-category="Sports & Outdoors">
+            <span class="custom-checkbox">
+              <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Sports & Outdoors</span>
+          </li>
+        </ul>
+        <button class="more-toggle" id="moreCategoriesBtn">
+          <span class="custom-checkbox"></span>
+          <span>More ⌄</span>
+        </button>
+      </div>
+
+      <!-- Price Range -->
+      <div class="filter-group">
+        <h2 class="filter-title">Price Range</h2>
+        <ul class="filter-list" id="priceList">
+          <li class="filter-item" data-price="0-50">
+            <span class="custom-checkbox">
+              <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>$0 - $50</span>
+          </li>
+          <li class="filter-item" data-price="50-100">
+            <span class="custom-checkbox">
+              <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>$50 - $100</span>
+          </li>
+          <li class="filter-item" data-price="100-200">
+            <span class="custom-checkbox">
+              <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>$100 - $200</span>
+          </li>
+          <li class="filter-item" data-price="200+">
+            <span class="custom-checkbox">
+              <svg viewBox="0 0 24 24" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>$200+</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Rating -->
+      <div class="filter-group">
+        <h2 class="filter-title">Rating</h2>
+        <div id="ratingList">
+          <div class="rating-row" data-rating="4">
+            <div class="stars-inline" data-filled="4"></div>
+            <span>&amp; up</span>
+          </div>
+          <div class="rating-row" data-rating="3">
+            <div class="stars-inline" data-filled="3"></div>
+            <span>&amp; up</span>
+          </div>
+          <div class="rating-row" data-rating="3">
+            <div class="stars-inline" data-filled="3"></div>
+            <span>&amp; up</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PRODUCTS GRID -->
+    <main class="products-section">
+      <div class="controls-bar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search products..." />
+        </div>
+
+        <div class="sort-box">
+          <select id="sortSelect" class="sort-select" aria-label="Sort products">
+            <option value="popularity">Sort by: Popularity</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+          <span class="sort-arrow">⌄</span>
+        </div>
+      </div>
+
+      <!-- Product Cards Container -->
+      <div class="product-grid" id="productGrid"></div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination">
+        <button class="page-nav-arrow disabled" id="prevPage" aria-label="Previous Page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+
+        <div class="page-numbers" id="pageNumbers">
+          <button class="page-btn active" data-page="1">1</button>
+          <button class="page-btn" data-page="2">2</button>
+          <button class="page-btn" data-page="3">3</button>
+        </div>
+
+        <button class="page-nav-arrow" id="nextPage" aria-label="Next Page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#" class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>NeoMart</span>
+      </a>
+
+      <p class="copyright">© 2023 NeoMart. All Right Reserved.</p>
+
+      <div class="social-icons">
+        <!-- Facebook -->
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12c0-5.523-4.477-10-10-10z"/>
+          </svg>
+        </a>
+        <!-- Instagram -->
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <!-- YouTube -->
+        <a href="#" class="social-link" aria-label="YouTube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+        <!-- X -->
+        <a href="#" class="social-link" aria-label="X">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Product Data matching the exact 6 products in the design + extra pages
+    const products = [
+      {
+        id: 1,
+        name: "Wireless Earbuds Pro",
+        category: "Electronics",
+        price: 99.99,
+        rating: 4.8,
+        stars: 4,
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=500&q=80",
+        liked: false,
+        page: 1
+      },
+      {
+        id: 2,
+        name: "Smart Fitness Watch",
+        category: "Electronics",
+        price: 129.99,
+        rating: 4.3,
+        stars: 4,
+        image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=500&q=80",
+        liked: false,
+        page: 1
+      },
+      {
+        id: 3,
+        name: "UltraBook Laptop 14",
+        category: "Electronics",
+        price: 899.99,
+        rating: 4.8,
+        stars: 4,
+        image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=500&q=80",
+        liked: false,
+        page: 1
+      },
+      {
+        id: 4,
+        name: "Running Sport Sneakers",
+        category: "Sports & Outdoors",
+        price: 79.99,
+        rating: 4.8,
+        stars: 4,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80",
+        liked: false,
+        page: 1
+      },
+      {
+        id: 5,
+        name: "Minimalist Travel Backpack",
+        category: "Fashion",
+        price: 59.99,
+        rating: 3.1,
+        stars: 3,
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80",
+        liked: false,
+        page: 1
+      },
+      {
+        id: 6,
+        name: "Noise Cancelling Headphones",
+        category: "Electronics",
+        price: 99.99,
+        rating: 4.8,
+        stars: 4,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80",
+        liked: false,
+        page: 1
+      },
+      // Page 2 items
+      {
+        id: 7,
+        name: "Ceramic Table Lamp",
+        category: "Home & Living",
+        price: 45.00,
+        rating: 4.6,
+        stars: 4,
+        image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=80",
+        liked: false,
+        page: 2
+      },
+      {
+        id: 8,
+        name: "Skincare Essentials Set",
+        category: "Beauty & Personal Care",
+        price: 64.99,
+        rating: 4.9,
+        stars: 5,
+        image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80",
+        liked: false,
+        page: 2
+      },
+      {
+        id: 9,
+        name: "Classic Leather Watch",
+        category: "Fashion",
+        price: 149.99,
+        rating: 4.5,
+        stars: 4,
+        image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=500&q=80",
+        liked: false,
+        page: 2
+      }
+    ];
+
+    // State
+    let selectedCategory = "All Categories";
+    let selectedPrice = null;
+    let minRating = 0;
+    let searchQuery = "";
+    let sortBy = "popularity";
+    let currentPage = 1;
+    let showOnlyLiked = false;
+
+    // Helper: Generate Star SVG row
+    function renderStars(filledCount, size = 14) {
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        const color = i <= filledCount ? '#f5b935' : '#d4d6e0';
+        html += `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>`;
+      }
+      return html;
+    }
+
+    // Initialize Sidebar Rating Stars
+    document.querySelectorAll('.stars-inline').forEach(el => {
+      const count = parseInt(el.getAttribute('data-filled'), 10);
+      el.innerHTML = renderStars(count, 15);
+    });
+
+    // Render Product Cards
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+
+      let filtered = products.filter(item => {
+        // Category
+        if (selectedCategory !== "All Categories" && item.category !== selectedCategory) {
+          return false;
+        }
+        // Price
+        if (selectedPrice) {
+          if (selectedPrice === "0-50" && !(item.price >= 0 && item.price <= 50)) return false;
+          if (selectedPrice === "50-100" && !(item.price > 50 && item.price <= 100)) return false;
+          if (selectedPrice === "100-200" && !(item.price > 100 && item.price <= 200)) return false;
+          if (selectedPrice === "200+" && !(item.price > 200)) return false;
+        }
+        // Rating
+        if (minRating > 0 && item.rating < minRating) {
+          return false;
+        }
+        // Search
+        if (searchQuery && !item.name.toLowerCase().includes(searchQuery.toLowerCase())) {
+          return false;
+        }
+        // Wishlist filter
+        if (showOnlyLiked && !item.liked) {
+          return false;
+        }
+        return true;
+      });
+
+      // Sorting
+      if (sortBy === "price-asc") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortBy === "price-desc") {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortBy === "rating") {
+        filtered.sort((a, b) => b.rating - a.rating);
+      }
+
+      // Pagination slice (6 per page)
+      const perPage = 6;
+      const startIndex = (currentPage - 1) * perPage;
+      const paginatedItems = filtered.slice(startIndex, startIndex + perPage);
+
+      if (paginatedItems.length === 0) {
+        grid.innerHTML = `<div class="no-results">No products found matching your filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = paginatedItems.map(product => `
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="${product.image}" alt="${product.name}" loading="lazy" />
+            <button class="card-heart ${product.liked ? 'liked' : ''}" onclick="toggleLike(${product.id})" aria-label="Add to wishlist">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="product-price">$${product.price.toFixed(2)}</div>
+          <div class="product-rating">
+            <div class="stars-inline">${renderStars(product.stars, 14)}</div>
+            <span>${product.rating.toFixed(1)} rating)</span>
+          </div>
+        </div>
+      `).join('');
+
+      updatePaginationUI();
+    }
+
+    // Toggle Like
+    function toggleLike(id) {
+      const product = products.find(p => p.id === id);
+      if (product) {
+        product.liked = !product.liked;
+        renderProducts();
+      }
+    }
+
+    // Category Filter Events
+    document.querySelectorAll('#categoryList .filter-item').forEach(item => {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('#categoryList .filter-item').forEach(el => el.classList.remove('active'));
+        item.classList.add('active');
+        selectedCategory = item.getAttribute('data-category');
+        currentPage = 1;
+        renderProducts();
+      });
+    });
+
+    // Price Range Filter Events (Toggleable)
+    document.querySelectorAll('#priceList .filter-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const val = item.getAttribute('data-price');
+        if (selectedPrice === val) {
+          item.classList.remove('active');
+          selectedPrice = null;
+        } else {
+          document.querySelectorAll('#priceList .filter-item').forEach(el => el.classList.remove('active'));
+          item.classList.add('active');
+          selectedPrice = val;
+        }
+        currentPage = 1;
+        renderProducts();
+      });
+    });
+
+    // Rating Filter Events (Toggleable)
+    document.querySelectorAll('#ratingList .rating-row').forEach(row => {
+      row.addEventListener('click', () => {
+        const val = parseFloat(row.getAttribute('data-rating'));
+        if (row.classList.contains('active')) {
+          row.classList.remove('active');
+          minRating = 0;
+        } else {
+          document.querySelectorAll('#ratingList .rating-row').forEach(el => el.classList.remove('active'));
+          row.classList.add('active');
+          minRating = val;
+        }
+        currentPage = 1;
+        renderProducts();
+      });
+    });
+
+    // Search & Sort Events
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      currentPage = 1;
+      renderProducts();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      sortBy = e.target.value;
+      renderProducts();
+    });
+
+    // Header Wishlist Filter Toggle
+    document.getElementById('headerWishlistBtn').addEventListener('click', () => {
+      showOnlyLiked = !showOnlyLiked;
+      currentPage = 1;
+      renderProducts();
+    });
+
+    // Pagination Events
+    function updatePaginationUI() {
+      document.querySelectorAll('.page-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-page'), 10) === currentPage);
+      });
+      document.getElementById('prevPage').classList.toggle('disabled', currentPage === 1);
+      document.getElementById('nextPage').classList.toggle('disabled', currentPage === 3);
+    }
+
+    document.querySelectorAll('.page-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentPage = parseInt(btn.getAttribute('data-page'), 10);
+        renderProducts();
+      });
+    });
+
+    document.getElementById('prevPage').addEventListener('click', () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderProducts();
+      }
+    });
+
+    document.getElementById('nextPage').addEventListener('click', () => {
+      if (currentPage < 3) {
+        currentPage++;
+        renderProducts();
+      }
+    });
+
+    // Initial Render
+    renderProducts();
+  </script>
+</body>
+</html>
