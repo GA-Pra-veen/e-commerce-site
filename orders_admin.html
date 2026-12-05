@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title> MyOrders | DarkCart </title>
+
+        <link rel="stylesheet" href="member5.css">
+    </head>
+
+    <body>
+
+        <div class="app">
+
+        <aside class="sidebar">
+
+            <h2 class="logo">🛍️ DarkCart</h2>
+
+            <nav> 
+
+                <a href="index.html">⌂ Home</a>
+                <a href="product_page.html">▦ Shop</a>
+                <a href="cart.html">🛒 My Cart</a>
+
+                <button class="nav-btn active" data-page="orders"> ▣ My Orders </button>
+        
+                <button class="nav-btn " data-page="tracking"> ◉ Track Order </button>
+              
+
+            </nav>
+
+          <p class="menu-title">ADMINISTRATION</p>
+
+            <nav>
+                <button class="nav-btn" data-page="dashboard">
+                    ▤ Dashboard
+                </button>
+
+                <button class="nav-btn" data-page="products">
+                    ◈ Manage Products
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="login_checkout.html">↪ Logout</a>
+            </div>
+
+        </aside>
+
+        <!-- main area -->
+        <main class="main">
+
+            <header class="topbar">
+
+                <div>
+                    <h3>Welcome Back!</h3>
+                    <p>Manage your DarkCart account</p>
+                </div>
+
+                <div class="top-actions">
+                    <input type="search" id="globalSearch"
+                           placeholder="Search...">
+
+                    <span class="avatar">R</span>
+                </div>
+
+            </header>
+
+
+        <!-- PAGE 1: MY ORDERS -->
+            <section class="page active" id="orders">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>My <span>Orders</span></h1>
+                        <p>Track and manage your purchases.</p>
+                    </div>
+                    <span class="date-label">My Account / Orders</span>
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Orders</p>
+                        <h2 id="totalOrders">4</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Processing</p>
+                        <h2>1</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Shipped</p>
+                        <h2>1</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Delivered</p>
+                        <h2>1</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="section-heading">
+                    <h2>Order History</h2>
+                    <p>View all your recent orders</p>
+                </div>
+
+
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="All">
+                        All Orders
+                    </button>
+
+                    <button class="filter-btn" data-filter="Pending">
+                        Pending
+                    </button>
+
+                    <button class="filter-btn" data-filter="Processing">
+                        Processing
+                    </button>
+
+                    <button class="filter-btn" data-filter="Shipped">
+                        Shipped
+                    </button>
+
+                    <button class="filter-btn" data-filter="Delivered">
+                        Delivered
+                    </button>
+                </div>
+
+
+                <div class="orders-list" id="ordersList">
+
+                    <article class="order-card" data-status="Delivered">
+
+                        <div class="product-icon">🎧</div>
+
+                        <div class="order-info">
+                            <h3>Wireless Earbuds</h3>
+                            <p>Order #DC10245</p>
+                            <p>26 Nov 2026</p>
+                            <h3 class="price">Rs. 24,999</h3>
+                            <span class="status delivered">Delivered</span>
+                        </div>
+
+                        <div class="order-actions">
+                            <button class="primary-btn track-btn"
+                                data-id="DC10245">
+                                Track Order
+                            </button>
+                            <button class="outline-btn details-btn">
+                                Details
+                            </button>
+                        </div>
+
+                    </article>
+
+
+                    <article class="order-card" data-status="Shipped">
+
+                        <div class="product-icon">👟</div>
+
+                        <div class="order-info">
+                            <h3>Sports Shoes</h3>
+                            <p>Order #DC10244</p>
+                            <p>24 Nov 2026</p>
+                            <h3 class="price">Rs. 32,999</h3>
+                            <span class="status shipped">Shipped</span>
+                        </div>
+
+                        <div class="order-actions">
+                            <button class="primary-btn track-btn"
+                                data-id="DC10244">
+                                Track Order
+                            </button>
+                            <button class="outline-btn details-btn">
+                                Details
+                            </button>
+                        </div>
+
+                    </article>
+
+
+                    <article class="order-card" data-status="Processing">
+
+                        <div class="product-icon">⌚</div>
+
+                        <div class="order-info">
+                            <h3>Smart Watch</h3>
+                            <p>Order #DC10243</p>
+                            <p>20 Nov 2026</p>
+                            <h3 class="price">Rs. 39,999</h3>
+                            <span class="status processing">Processing</span>
+                        </div>
+
+                        <div class="order-actions">
+                            <button class="primary-btn track-btn"
+                                data-id="DC10243">
+                                Track Order
+                            </button>
+                            <button class="outline-btn details-btn">
+                                Details
+                            </button>
+                        </div>
+
+                    </article>
+
+
+                    <article class="order-card" data-status="Pending">
+
+                        <div class="product-icon">🎮</div>
+
+                        <div class="order-info">
+                            <h3>Gaming Controller</h3>
+                            <p>Order #DC10242</p>
+                            <p>18 Nov 2026</p>
+                            <h3 class="price">Rs. 18,999</h3>
+                            <span class="status pending">Pending</span>
+                        </div>
+
+                        <div class="order-actions">
+                            <button class="primary-btn track-btn"
+                                data-id="DC10242">
+                                Track Order
+                            </button>
+                            <button class="outline-btn details-btn">
+                                Details
+                            </button>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <p id="emptyMessage" class="empty-message">
+                    No orders found.
+                </p>
+
+            </section>
+
+
+
+            <!-- PAGE 2: ORDER TRACKING -->
+            <section class="page" id="tracking">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Order <span>Tracking</span></h1>
+                        <p>Follow your order delivery progress.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+
+                    <h2>Track Your Package</h2>
+
+                    <div class="search-order">
+                        <input type="text" id="trackingInput"
+                               placeholder="Enter Order ID (e.g. DC10245)">
+
+                        <button class="primary-btn" id="searchTracking">
+                            Track
+                        </button>
+                    </div>
+
+                    <div id="trackingResult">
+
+                        <h3 id="trackingOrderName">Wireless Earbuds</h3>
+                        <p id="trackingOrderId">Order #DC10245</p>
+
+                        <div class="timeline">
+
+                            <div class="timeline-step completed">
+                                <span>✓</span>
+                                <div>
+                                    <h4>Order Placed</h4>
+                                    <p>Your order has been received.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-step completed">
+                                <span>✓</span>
+                                <div>
+                                    <h4>Processing</h4>
+                                    <p>Your order is being prepared.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-step completed">
+                                <span>✓</span>
+                                <div>
+                                    <h4>Shipped</h4>
+                                    <p>Your package is on its way.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-step completed">
+                                <span>✓</span>
+                                <div>
+                                    <h4>Delivered</h4>
+                                    <p>Your package was delivered.</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <p id="trackingStatus" class="status delivered">
+                            Delivered
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- PAGE 3: ADMIN DASHBOARD -->
+            <section class="page" id="dashboard">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Admin <span>Dashboard</span></h1>
+                        <p>Monitor your store performance.</p>
+                    </div>
+                    <span class="admin-label">ADMIN PANEL</span>
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Revenue</p>
+                        <h2>Rs. 245K</h2>
+                        <small>Sample data</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Orders</p>
+                        <h2 id="adminOrders">4</h2>
+                        <small>All orders</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Products</p>
+                        <h2 id="adminProducts">4</h2>
+                        <small>Inventory</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Customers</p>
+                        <h2>128</h2>
+                        <small>Sample data</small>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <h2>Recent Orders</h2>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Product</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="adminOrderTable">
+
+                                <tr>
+                                    <td>#DC10245</td>
+                                    <td>Wireless Earbuds</td>
+                                    <td>Rs. 24,999</td>
+                                    <td>Delivered</td>
+                                </tr>
+
+                                <tr>
+                                    <td>#DC10244</td>
+                                    <td>Sports Shoes</td>
+                                    <td>Rs. 32,999</td>
+                                    <td>Shipped</td>
+                                </tr>
+
+                                <tr>
+                                    <td>#DC10243</td>
+                                    <td>Smart Watch</td>
+                                    <td>Rs. 39,999</td>
+                                    <td>Processing</td>
+                                </tr>
+
+                                <tr>
+                                    <td>#DC10242</td>
+                                    <td>Gaming Controller</td>
+                                    <td>Rs. 18,999</td>
+                                    <td>Pending</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- PAGE 4: MANAGE PRODUCTS -->
+            <section class="page" id="products">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Manage <span>Products</span></h1>
+                        <p>Add and manage your store inventory.</p>
+                    </div>
+
+                    <button class="primary-btn" id="addProductBtn">
+                        + Add Product
+                    </button>
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="product-form" id="productForm">
+
+                        <h2 id="formTitle">Add New Product</h2>
+
+                        <input type="hidden" id="editIndex">
+
+                        <div class="form-grid">
+
+                            <input type="text" id="productName"
+                                   placeholder="Product Name">
+
+                            <input type="number" id="productPrice"
+                                   placeholder="Product Price">
+
+                            <input type="number" id="productStock"
+                                   placeholder="Stock Quantity">
+
+                            <input type="text" id="productCategory"
+                                   placeholder="Category">
+
+                        </div>
+
+                        <div class="form-buttons">
+                            <button class="primary-btn" id="saveProduct">
+                                Save Product
+                            </button>
+
+                            <button class="outline-btn" id="cancelProduct">
+                                Cancel
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                    <h2>Product Inventory</h2>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="productTable">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="member5.js"></script>
+
+</body>
+</html>
