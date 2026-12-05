@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DarkCart | Login</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><i class="fa-solid fa-bag-shopping"></i> DarkCart</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a><a href="#">Shop</a><a href="#">Categories</a><a href="#">About</a><a href="#">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-link" href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+      <a class="icon-link" href="checkout.html"><i class="fa-solid fa-cart-shopping"></i></a>
+      <a class="login-link active" href="index.html">Login</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main class="auth-layout">
+    <section class="welcome-panel">
+      <div class="welcome-copy">
+        <div class="welcome-brand"><i class="fa-solid fa-bag-shopping"></i> DarkCart</div>
+        <h1>Welcome Back!</h1>
+        <p>Login to continue your shopping journey.</p>
+      </div>
+      <div class="shopping-art" aria-hidden="true">
+        <div class="glow"></div>
+        <i class="fa-solid fa-bag-shopping bag bag-one"></i>
+        <i class="fa-solid fa-bag-shopping bag bag-two"></i>
+        <i class="fa-solid fa-bag-shopping bag bag-three"></i>
+      </div>
+    </section>
+
+    <section class="auth-card">
+      <div class="auth-tabs">
+        <button class="tab active" data-tab="login">Login</button>
+        <button class="tab" data-tab="register">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input id="password" type="password" placeholder="Enter your password" required>
+          <button type="button" class="password-toggle" data-target="password" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+        </div>
+        <div class="form-options">
+          <label class="remember"><input type="checkbox"> Remember Me</label>
+          <a href="#">Forgot Password?</a>
+        </div>
+        <button class="primary-btn" type="submit">Login</button>
+        <div class="or-divider"><span>or continue with</span></div>
+        <div class="social-row">
+          <button type="button" class="social-btn"><i class="fa-brands fa-google"></i> Google</button>
+          <button type="button" class="social-btn"><i class="fa-brands fa-facebook"></i> Facebook</button>
+        </div>
+        <p class="switch-copy">Don't have an account? <button type="button" class="text-btn" data-tab="register">Register</button></p>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <label for="regName">Full Name</label>
+        <input id="regName" type="text" placeholder="Your full name" required>
+        <label for="regEmail">Email Address</label>
+        <input id="regEmail" type="email" placeholder="you@example.com" required>
+        <label for="regPassword">Password</label>
+        <div class="password-wrap">
+          <input id="regPassword" type="password" placeholder="Create a password" required minlength="6">
+          <button type="button" class="password-toggle" data-target="regPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+        </div>
+        <button class="primary-btn register-submit" type="submit">Create Account</button>
+        <p class="switch-copy">Already have an account? <button type="button" class="text-btn" data-tab="login">Login</button></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="index.html"><i class="fa-solid fa-bag-shopping"></i> DarkCart</a>
+    <small>© 2026 DarkCart. All rights reserved.</small>
+    <div class="social-icons"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a><a href="#"><i class="fa-brands fa-x-twitter"></i></a></div>
+  </footer>
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DarkCart | Checkout</title>
+  <link rel="stylesheet" href="checkout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><i class="fa-solid fa-bag-shopping"></i> DarkCart</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a><a href="#">Shop</a><a href="#">Categories</a><a href="#">About</a><a href="#">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-link" href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+      <a class="icon-link" href="checkout.html"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count">3</span></a>
+      <a class="login-link" href="index.html">Login</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main class="checkout-page">
+    <section class="page-banner">
+      <div><h1><i class="fa-solid fa-cart-shopping"></i> Checkout</h1><p>Complete your purchase</p></div>
+      <i class="fa-regular fa-credit-card banner-card"></i>
+    </section>
+
+    <div class="checkout-grid">
+      <form class="checkout-form" id="checkoutForm">
+        <section class="checkout-section">
+          <h2><span class="step-number">1</span> Shipping Address</h2>
+          <div class="field-grid">
+            <input type="text" placeholder="Full Name" required>
+            <input type="text" placeholder="Address" required>
+            <input type="text" placeholder="City" required>
+            <input type="text" placeholder="Postal Code" required>
+            <select required><option value="">Select District</option><option>Colombo</option><option>Gampaha</option><option>Kalutara</option><option>Kandy</option><option>Galle</option><option>Matara</option><option>Jaffna</option><option>Other</option></select>
+            <input type="tel" placeholder="Phone Number" required>
+          </div>
+        </section>
+
+        <section class="checkout-section">
+          <h2><span class="step-number">2</span> Payment Method</h2>
+          <label class="payment-option"><input type="radio" name="payment" value="card" checked><span>Credit / Debit Card</span><span class="payment-brands">VISA <b>●●</b></span></label>
+          <label class="payment-option"><input type="radio" name="payment" value="paypal"><span>PayPal</span><strong class="paypal">PayPal</strong></label>
+          <label class="payment-option"><input type="radio" name="payment" value="cod"><span>Cash on Delivery</span><i class="fa-solid fa-money-bill-wave payment-cash"></i></label>
+        </section>
+
+        <section class="checkout-section review-section">
+          <h2><span class="step-number">3</span> Order Review</h2>
+          <a class="back-link" href="#"><i class="fa-solid fa-arrow-left"></i> Back to Cart</a>
+        </section>
+      </form>
+
+      <aside class="order-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-item">
+          <div class="product-thumb image-placeholder"><img src="img/headphone.png"
+                  alt="Wireless Headphones"></div>
+          <div class="product-info"><strong>Wireless Headphones</strong><small>Qty: 1</small></div>
+          <strong class="item-price">Rs. 12,999.00</strong>
+        </div>
+        <div class="summary-item">
+          <!-- Replace this placeholder with: <img src="images/sports-shoes.jpg" alt="Sports Shoes"> -->
+          <div class="product-thumb image-placeholder"><img src="img/sport-shoes.png"
+                  alt="Wireless Headphones"></div>
+          <div class="product-info"><strong>Sports Shoes</strong><small>Qty: 1</small></div>
+          <strong class="item-price">Rs. 8,499.00</strong>
+        </div>
+        <div class="summary-item">
+          <!-- Replace this placeholder with: <img src="images/smart-watch.jpg" alt="Smart Watch"> -->
+          <div class="product-thumb image-placeholder"><img src="img/smart-watch.png"
+                  alt="Wireless Headphones"></div>
+          <div class="product-info"><strong>Smart Watch</strong><small>Qty: 1</small></div>
+          <strong class="item-price">Rs. 15,999.00</strong>
+        </div>
+        <div class="summary-lines">
+          <div><span>Subtotal</span><strong>Rs. 37,497.00</strong></div>
+          <div><span>Shipping</span><strong class="free">Free</strong></div>
+          <div class="total-line"><span>Total</span><strong>Rs. 37,497.00</strong></div>
+        </div>
+        <button class="primary-btn place-order" type="submit" form="checkoutForm"><i class="fa-solid fa-lock"></i> Place Order <i class="fa-solid fa-arrow-right"></i></button>
+        <p class="secure-note"><i class="fa-solid fa-shield-halved"></i> Secure checkout</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="index.html"><i class="fa-solid fa-bag-shopping"></i> DarkCart</a>
+    <small>© 2026 DarkCart. All rights reserved.</small>
+    <div class="social-icons"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a><a href="#"><i class="fa-brands fa-x-twitter"></i></a></div>
+  </footer>
+  <script src="checkout.js"></script>
+</body>
+</html>

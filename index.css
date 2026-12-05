@@ -1,0 +1,449 @@
+/* Basic page styles used by the navigation bar and footer */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #0b0e18;
+    color: #f4f6fb;
+    font-family: Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+.topbar {
+    height: 78px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #151a26;
+    border-bottom: 1px solid #2b3343;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    color: #914cff;
+    font-size: 25px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.brand i {
+    color: #d84bbd;
+    margin-right: 7px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 32px;
+    margin-left: auto;
+    margin-right: 40px;
+}
+
+.main-nav a {
+    color: #a4afc0;
+    font-size: 14px;
+}
+
+.main-nav a:hover,
+.main-nav a:first-child {
+    color: #f4f6fb;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.icon-link {
+    color: #a4afc0;
+    font-size: 17px;
+}
+
+.login-link {
+    padding: 10px 19px;
+    background: #7938ed;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.login-link:hover,
+.primary-btn:hover {
+    background: #914cff;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 20px;
+}
+
+.footer {
+    min-height: 72px;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #151a26;
+    border-top: 1px solid #2b3343;
+}
+
+.footer .brand {
+    font-size: 20px;
+}
+
+.footer small {
+    color: #a4afc0;
+    font-size: 11px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 18px;
+    color: #d8dce7;
+}
+
+@media (max-width: 800px) {
+    .topbar {
+        padding: 0 5%;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 77px;
+        left: 0;
+        right: 0;
+        padding: 20px 5%;
+        background: #151a26;
+        flex-direction: column;
+        gap: 18px;
+        border-bottom: 1px solid #2b3343;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .nav-actions {
+        gap: 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+@media (max-width: 520px) {
+    .brand {
+        font-size: 21px;
+    }
+
+    .nav-actions {
+        gap: 12px;
+    }
+
+    .login-link {
+        padding: 8px 12px;
+    }
+
+    .footer {
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+    }
+
+    .footer small {
+        order: 3;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Login and registration page */
+.auth-layout {
+    width: 90%;
+    max-width: 1120px;
+    min-height: 590px;
+    margin: 55px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #171c28;
+    border: 1px solid #2b3343;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.welcome-panel {
+    padding: 55px 35px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    background: #14152f;
+    overflow: hidden;
+}
+
+.welcome-brand {
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.welcome-brand i {
+    color: #b58cff;
+    margin-right: 7px;
+}
+
+.welcome-copy h1 {
+    margin: 65px 0 12px;
+    font-size: 36px;
+}
+
+.welcome-copy p {
+    max-width: 300px;
+    margin: auto;
+    color: #c1c5d6;
+    line-height: 1.6;
+}
+
+.shopping-art {
+    height: 235px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.bag {
+    font-size: 90px;
+}
+
+.bag-one {
+    color: #ffbd45;
+}
+
+.bag-two {
+    color: #b779ff;
+    font-size: 125px;
+}
+
+.bag-three {
+    color: #ee6bc9;
+}
+
+.auth-card {
+    padding: 48px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #f7f8fc;
+    color: #161a28;
+}
+
+.auth-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 55px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e2e4eb;
+}
+
+.tab {
+    padding: 0 15px 14px;
+    border: 0;
+    background: transparent;
+    color: #53596a;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tab.active {
+    color: #4e21b9;
+    border-bottom: 3px solid #7938ed;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-form label {
+    margin-bottom: 8px;
+    color: #303647;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.auth-form input:not([type="checkbox"]) {
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 14px 15px;
+    border: 1px solid #e0e3eb;
+    border-radius: 9px;
+    background: white;
+    color: #171b27;
+}
+
+.auth-form input:focus {
+    border-color: #7938ed;
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 45px !important;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 12px;
+    right: 13px;
+    border: 0;
+    background: transparent;
+    color: #6b7280;
+    cursor: pointer;
+}
+
+.form-options {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.form-options a,
+.text-btn {
+    color: #4e21b9;
+    font-weight: bold;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 !important;
+}
+
+.primary-btn {
+    padding: 14px 18px;
+    border: 0;
+    border-radius: 9px;
+    background: #7938ed;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.or-divider {
+    margin: 25px 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #747b8c;
+    font-size: 12px;
+}
+
+.or-divider::before,
+.or-divider::after {
+    height: 1px;
+    flex: 1;
+    background: #e1e4eb;
+    content: "";
+}
+
+.social-row {
+    display: flex;
+    gap: 12px;
+}
+
+.social-btn {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #e0e3eb;
+    border-radius: 9px;
+    background: white;
+    color: #252b3b;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.social-btn i {
+    margin-right: 8px;
+    color: #4285f4;
+}
+
+.social-btn:last-child i {
+    color: #1877f2;
+}
+
+.switch-copy {
+    margin: 25px 0 0;
+    color: #646b7b;
+    text-align: center;
+    font-size: 12px;
+}
+
+.text-btn {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 800px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+        margin: 25px auto;
+    }
+
+    .welcome-panel {
+        min-height: 340px;
+        padding-top: 35px;
+    }
+
+    .welcome-copy h1 {
+        margin-top: 28px;
+    }
+
+    .shopping-art {
+        height: 125px;
+    }
+
+    .bag {
+        font-size: 55px;
+    }
+
+    .bag-two {
+        font-size: 78px;
+    }
+
+    .auth-card {
+        padding: 35px 8%;
+    }
+}
