@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | NeoMart</title>
+
+    <link rel="stylesheet" href="myorders.css">
+  <link rel="stylesheet" href="site-shell.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head>
+
+<body>
+  <div id="siteHeader"></div>
+
+<div class="app">
+
+    <!-- CUSTOMER SIDEBAR -->
+    <aside class="sidebar">
+
+        <a class="logo" href="index.html" aria-label="NeoMart home" title="Go to NeoMart home">
+            <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#3b28cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>NeoMart</span>
+        </a>
+
+        <nav>
+            <a href="index.html">⌂ Home</a>
+            <a href="product_pge_updated.html">▦ Shop</a>
+            <a href="cart.html">🛒 My Cart</a>
+
+            <button class="nav-btn active" data-page="orders">
+                ▣ My Orders
+            </button>
+
+            <button class="nav-btn" data-page="tracking">
+                ◉ Track Order
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html" id="customerLogout">↪ Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h3>Welcome Back!</h3>
+                <p>Manage your NeoMart account</p>
+            </div>
+
+            <div class="top-actions">
+                <input type="search" id="globalSearch"
+                       placeholder="Search orders...">
+
+                <span class="avatar">R</span>
+            </div>
+
+        </header>
+
+
+        <!-- MY ORDERS PAGE -->
+        <section class="page active" id="orders">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>My <span>Orders</span></h1>
+                    <p>Track and manage your purchases.</p>
+                </div>
+
+                <span class="date-label">
+                    My Account / Orders
+                </span>
+
+            </div>
+
+
+            <!-- ORDER STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Orders</p>
+                    <h2 id="totalOrders">4</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Processing</p>
+                    <h2 id="processingOrders">1</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Shipped</p>
+                    <h2 id="shippedOrders">1</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Delivered</p>
+                    <h2 id="deliveredOrders">1</h2>
+                </div>
+
+            </div>
+
+
+            <!-- ORDER HISTORY -->
+            <div class="section-heading">
+                <h2>Order History</h2>
+                <p>View all your recent orders</p>
+            </div>
+
+
+            <!-- FILTER BUTTONS -->
+            <div class="filters">
+
+                <button class="filter-btn active"
+                        data-filter="All">
+                    All Orders
+                </button>
+
+                <button class="filter-btn"
+                        data-filter="Pending">
+                    Pending
+                </button>
+
+                <button class="filter-btn"
+                        data-filter="Processing">
+                    Processing
+                </button>
+
+                <button class="filter-btn"
+                        data-filter="Shipped">
+                    Shipped
+                </button>
+
+                <button class="filter-btn"
+                        data-filter="Delivered">
+                    Delivered
+                </button>
+
+            </div>
+
+
+            <!-- ORDERS -->
+            <div class="orders-list" id="ordersList">
+
+                <article class="order-card"
+                         data-status="Delivered"
+                         data-id="NM10245">
+
+                    <div class="product-icon">🎧</div>
+
+                    <div class="order-info">
+                        <h3>Wireless Earbuds</h3>
+                        <p>Order #NM10245</p>
+                        <p>26 Nov 2026</p>
+                        <h3 class="price">Rs. 24,999</h3>
+                        <span class="status delivered">
+                            Delivered
+                        </span>
+                    </div>
+
+                    <div class="order-actions">
+                        <button class="primary-btn track-btn"
+                                data-id="NM10245">
+                            Track Order
+                        </button>
+
+                        <button class="outline-btn details-btn">
+                            Details
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="order-card"
+                         data-status="Shipped"
+                         data-id="NM10244">
+
+                    <div class="product-icon">👟</div>
+
+                    <div class="order-info">
+                        <h3>Sports Shoes</h3>
+                        <p>Order #NM10244</p>
+                        <p>24 Nov 2026</p>
+                        <h3 class="price">Rs. 32,999</h3>
+                        <span class="status shipped">
+                            Shipped
+                        </span>
+                    </div>
+
+                    <div class="order-actions">
+                        <button class="primary-btn track-btn"
+                                data-id="NM10244">
+                            Track Order
+                        </button>
+
+                        <button class="outline-btn details-btn">
+                            Details
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="order-card"
+                         data-status="Processing"
+                         data-id="NM10243">
+
+                    <div class="product-icon">⌚</div>
+
+                    <div class="order-info">
+                        <h3>Smart Watch</h3>
+                        <p>Order #NM10243</p>
+                        <p>20 Nov 2026</p>
+                        <h3 class="price">Rs. 39,999</h3>
+                        <span class="status processing">
+                            Processing
+                        </span>
+                    </div>
+
+                    <div class="order-actions">
+                        <button class="primary-btn track-btn"
+                                data-id="NM10243">
+                            Track Order
+                        </button>
+
+                        <button class="outline-btn details-btn">
+                            Details
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <article class="order-card"
+                         data-status="Pending"
+                         data-id="NM10242">
+
+                    <div class="product-icon">🎮</div>
+
+                    <div class="order-info">
+                        <h3>Gaming Controller</h3>
+                        <p>Order #NM10242</p>
+                        <p>18 Nov 2026</p>
+                        <h3 class="price">Rs. 18,999</h3>
+                        <span class="status pending">
+                            Pending
+                        </span>
+                    </div>
+
+                    <div class="order-actions">
+                        <button class="primary-btn track-btn"
+                                data-id="NM10242">
+                            Track Order
+                        </button>
+
+                        <button class="outline-btn details-btn">
+                            Details
+                        </button>
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <p id="emptyMessage" class="empty-message">
+                No orders found.
+            </p>
+
+        </section>
+
+
+        <!-- ORDER TRACKING PAGE -->
+        <section class="page" id="tracking">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Order <span>Tracking</span></h1>
+                    <p>Follow your order delivery progress.</p>
+                </div>
+            </div>
+
+
+            <div class="content-card">
+
+                <h2>Track Your Package</h2>
+
+                <div class="search-order">
+
+                    <input type="text"
+                           id="trackingInput"
+                           placeholder="Enter Order ID (e.g. NM10245)">
+
+                    <button class="primary-btn"
+                            id="searchTracking">
+                        Track
+                    </button>
+
+                </div>
+
+
+                <p id="trackingMessage"></p>
+
+
+                <div id="trackingResult">
+
+                    <h3 id="trackingOrderName">
+                        Wireless Earbuds
+                    </h3>
+
+                    <p id="trackingOrderId">
+                        Order #NM10245
+                    </p>
+
+
+                    <div class="timeline">
+
+                        <div class="timeline-step completed">
+                            <span>✓</span>
+                            <div>
+                                <h4>Order Placed</h4>
+                                <p>Your order has been received.</p>
+                            </div>
+                        </div>
+
+
+                        <div class="timeline-step">
+                            <span>2</span>
+                            <div>
+                                <h4>Processing</h4>
+                                <p>Your order is being prepared.</p>
+                            </div>
+                        </div>
+
+
+                        <div class="timeline-step">
+                            <span>3</span>
+                            <div>
+                                <h4>Shipped</h4>
+                                <p>Your package is on its way.</p>
+                            </div>
+                        </div>
+
+
+                        <div class="timeline-step">
+                            <span>4</span>
+                            <div>
+                                <h4>Delivered</h4>
+                                <p>Your package will be delivered.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <p id="trackingStatus" class="tracking-status">
+                        Current Status: Delivered
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="myorders.js"></script>
+
+  <div id="siteFooter"></div>
+  <script src="site-shell.js" defer></script>
+</body>
+</html>
