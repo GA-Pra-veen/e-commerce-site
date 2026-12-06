@@ -1,0 +1,22 @@
+/* register.html styles */
+.auth-page .form-row
+{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.auth-page .fine-print
+{
+  margin: 12px 0 0;
+  color: var(--auth-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+@media (max-width: 520px)
+{
+  .auth-page .form-row
+  {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

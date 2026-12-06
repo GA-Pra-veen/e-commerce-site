@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   NeoMart | Create Account
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="auth.css" rel="stylesheet"/>
+  <link href="register.css" rel="stylesheet"/>
+  <link href="site-shell.css" rel="stylesheet"/>
+ </head>
+ <body class="auth-page">
+  <div id="siteHeader">
+  </div>
+  <main class="auth-wrap">
+   <a class="auth-brand" href="index.html">
+    <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+     <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z">
+     </path>
+     <path d="M3 6h18M16 10a4 4 0 0 1-8 0">
+     </path>
+    </svg>
+    NeoMart
+   </a>
+   <section class="auth-card">
+    <h1>
+     Create your account
+    </h1>
+    <p class="sub">
+     Join NeoMart and enjoy a simpler shopping experience.
+    </p>
+    <form id="customerRegisterForm">
+     <div class="field">
+      <label for="fullName">
+       Full name
+      </label>
+      <input autocomplete="name" id="fullName" minlength="2" placeholder="Enter your full name" required="" type="text"/>
+     </div>
+     <div class="field">
+      <label for="registerEmail">
+       Email address
+      </label>
+      <input autocomplete="email" id="registerEmail" placeholder="you@example.com" required="" type="email"/>
+     </div>
+     <div class="field">
+      <label for="phoneNumber">
+       Phone number
+      </label>
+      <input autocomplete="tel" id="phoneNumber" pattern="[0-9+() -]{7,15}" placeholder="07XXXXXXXX" required="" type="tel"/>
+     </div>
+     <div class="form-row">
+      <div class="field">
+       <label for="registerPassword">
+        Password
+       </label>
+       <div class="password-wrap">
+        <input autocomplete="new-password" id="registerPassword" minlength="6" placeholder="Min. 6 characters" required="" type="password"/>
+        <button class="show-btn" data-toggle="registerPassword" type="button">
+         Show
+        </button>
+       </div>
+      </div>
+      <div class="field">
+       <label for="confirmPassword">
+        Confirm password
+       </label>
+       <input autocomplete="new-password" id="confirmPassword" minlength="6" placeholder="Re-enter password" required="" type="password"/>
+      </div>
+     </div>
+     <button class="submit-btn" type="submit">
+      Create Account
+     </button>
+     <p class="auth-message" id="registerMessage" role="status">
+     </p>
+     <p class="fine-print">
+      Demo note: This student project stores account details in this browser only. Do not use a real or reused password.
+     </p>
+    </form>
+    <p class="auth-switch">
+     Already have an account?
+     <a href="login.html">
+      Login
+     </a>
+    </p>
+    <a class="back-home" href="index.html">
+     ← Back to Home
+    </a>
+   </section>
+  </main>
+  <script src="auth.js">
+  </script>
+  <script src="register.js">
+  </script>
+  <div id="siteFooter">
+  </div>
+  <script defer="" src="site-shell.js">
+  </script>
+ </body>
+</html>

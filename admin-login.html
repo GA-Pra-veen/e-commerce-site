@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   NeoMart | Admin Login
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="admin-login.css" rel="stylesheet"/>
+  <link href="site-shell.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div id="siteHeader">
+  </div>
+  <div class="login-container">
+   <div class="login-card">
+    <a aria-label="NeoMart home" class="login-brand" href="index.html" title="Go to NeoMart home">
+     <svg aria-hidden="true" fill="none" height="32" stroke="#3b28cc" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="32">
+      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z">
+      </path>
+      <line x1="3" x2="21" y1="6" y2="6">
+      </line>
+      <path d="M16 10a4 4 0 0 1-8 0">
+      </path>
+     </svg>
+     <span>
+      NeoMart
+     </span>
+    </a>
+    <p class="login-subtitle">
+     Admin Login
+    </p>
+    <form id="adminLoginForm">
+     <label>
+      Username
+     </label>
+     <input id="adminUsername" placeholder="Enter username" required="" type="text"/>
+     <label>
+      Password
+     </label>
+     <input id="adminPassword" placeholder="Enter password" required="" type="password"/>
+     <button class="primary-btn" type="submit">
+      Login as Admin
+     </button>
+     <p id="loginMessage">
+     </p>
+    </form>
+    <a href="index.html">
+     Back to Home
+    </a>
+   </div>
+  </div>
+  <script src="admin-login.js">
+  </script>
+  <div id="siteFooter">
+  </div>
+  <script defer="" src="site-shell.js">
+  </script>
+ </body>
+</html>
