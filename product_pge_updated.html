@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeoMart - Our Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="product_pge_updated.css">
+    <link rel="stylesheet" href="site-shell.css">
+  </head>
+  <body>
+
+    
+    <div class="top-wrapper">
+      <div id="siteHeader"></div>
+
+      <header class="hero">
+        <div class="hero-text">
+          <h1>Our Products</h1>
+          <p>Find what you love</p>
+        </div>
+
+        
+        <div class="hero-graphic" aria-hidden="true">
+          <svg viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bagBlue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="100%" stop-color="#3b28cc"/>
+              </linearGradient>
+              <linearGradient id="bagPink" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f9a8d4"/>
+                <stop offset="50%" stop-color="#d946ef"/>
+                <stop offset="100%" stop-color="#7e22ce"/>
+              </linearGradient>
+              <linearGradient id="bagViolet" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#311068"/>
+              </linearGradient>
+              <linearGradient id="bagPeach" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fbcfe8"/>
+                <stop offset="100%" stop-color="#c084fc"/>
+              </linearGradient>
+            </defs>
+            
+            <path d="M115 95 C115 62, 150 62, 150 95" stroke="#93c5fd" stroke-width="3.5" fill="none"/>
+            <polygon points="95,95 168,85 182,220 82,220" fill="url(#bagBlue)" opacity="0.9"/>
+            
+            <path d="M265 65 C265 30, 305 30, 305 65" stroke="#c084fc" stroke-width="3.5" fill="none"/>
+            <polygon points="245,65 335,55 355,220 230,220" fill="url(#bagViolet)"/>
+            
+            <path d="M160 118 C160 88, 195 88, 195 118" stroke="#f5d0fe" stroke-width="4" fill="none"/>
+            <polygon points="135,118 218,110 230,220 125,220" fill="url(#bagPeach)"/>
+            
+            <path d="M215 88 C215 52, 255 52, 255 88" stroke="#f0abfc" stroke-width="4" fill="none"/>
+            <polygon points="192,88 282,78 298,220 180,220" fill="url(#bagPink)"/>
+            
+            <polygon points="282,78 308,86 322,220 298,220" fill="#581c87"/>
+            
+            <path d="M322 115 C322 88, 352 88, 352 115" stroke="#e9d5ff" stroke-width="3.5" fill="none"/>
+            <polygon points="305,115 375,108 388,220 295,220" fill="url(#bagBlue)"/>
+          </svg>
+        </div>
+      </header>
+    </div>
+
+    
+    <div class="main-container">
+      
+      <aside class="sidebar">
+        
+        <div class="filter-group">
+          <h2 class="filter-title">Categories</h2>
+          <ul class="filter-list" id="categoryList">
+            <li class="filter-item active" data-category="All Categories">
+              <span class="custom-checkbox">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>All Categories</span>
+            </li>
+            <li class="filter-item" data-category="Electronics">
+              <span class="custom-checkbox">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Electronics</span>
+            </li>
+            <li class="filter-item" data-category="Fashion">
+              <span class="custom-checkbox">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Fashion</span>
+            </li>
+            <li class="filter-item" data-category="Home & Living">
+              <span class="custom-checkbox">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Home & Living</span>
+            </li>
+            <li class="filter-item" data-category="Beauty & Personal Care">
+              <span class="custom-checkbox">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Beauty & Personal Care</span>
+            </li>
+            <li class="filter-item" data-category="Sports & Outdoors">
+              <span class="custom-checkbox">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Sports & Outdoors</span>
+            </li>
+          </ul>
+          <button class="more-toggle" id="moreCategoriesBtn">
+            <span class="custom-checkbox"></span>
+            <span>More ⌄</span>
+          </button>
+        </div>
+
+        
+        <div class="filter-group">
+          <h2 class="filter-title">Price Range</h2>
+          <ul class="filter-list" id="priceList">
+            <li class="filter-item" data-price="0-50">
+              <span class="custom-checkbox">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>$0 - $50</span>
+            </li>
+            <li class="filter-item" data-price="50-100">
+              <span class="custom-checkbox">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>$50 - $100</span>
+            </li>
+            <li class="filter-item" data-price="100-200">
+              <span class="custom-checkbox">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>$100 - $200</span>
+            </li>
+            <li class="filter-item" data-price="200+">
+              <span class="custom-checkbox">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>$200+</span>
+            </li>
+          </ul>
+        </div>
+
+        
+        <div class="filter-group">
+          <h2 class="filter-title">Rating</h2>
+          <div id="ratingList">
+            <div class="rating-row" data-rating="4">
+              <div class="stars-inline" data-filled="4"></div>
+              <span>&amp; up</span>
+            </div>
+            <div class="rating-row" data-rating="3">
+              <div class="stars-inline" data-filled="3"></div>
+              <span>&amp; up</span>
+            </div>
+            <div class="rating-row" data-rating="3">
+              <div class="stars-inline" data-filled="3"></div>
+              <span>&amp; up</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      
+      <main class="products-section">
+        <div class="controls-bar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search products..." />
+          </div>
+
+          <div class="sort-box">
+            <select id="sortSelect" class="sort-select" aria-label="Sort products">
+              <option value="popularity">Sort by: Popularity</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+            <span class="sort-arrow">⌄</span>
+          </div>
+        </div>
+
+        
+        <div class="product-grid" id="productGrid"></div>
+
+        
+        <div class="pagination" id="pagination">
+          <button class="page-nav-arrow disabled" id="prevPage" aria-label="Previous Page">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+
+          <div class="page-numbers" id="pageNumbers">
+            <button class="page-btn active" data-page="1">1</button>
+            <button class="page-btn" data-page="2">2</button>
+            <button class="page-btn" data-page="3">3</button>
+          </div>
+
+          <button class="page-nav-arrow" id="nextPage" aria-label="Next Page">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </main>
+    </div>
+
+    
+    <div id="siteFooter"></div>
+
+    
+    <script src="site-shell.js" defer></script>
+    <script src="product-data.js" defer></script>
+    <script src="product_pge_updated.js" defer></script>
+  </body>
+</html>
