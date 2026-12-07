@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoMart - Shopping Cart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="site-shell.css">
+  </head>
+  <body>
+    <div class="top-wrapper">
+      <div id="siteHeader"></div>
+      <header class="hero">
+        <div class="hero-text">
+          <h1>Your Shopping Cart</h1>
+          <p>Review your items before checkout</p>
+        </div>
+        <div class="hero-graphic" aria-hidden="true"><svg viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bagBlue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="100%" stop-color="#3b28cc"/>
+              </linearGradient>
+              <linearGradient id="bagPink" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f9a8d4"/>
+                <stop offset="50%" stop-color="#d946ef"/>
+                <stop offset="100%" stop-color="#7e22ce"/>
+              </linearGradient>
+              <linearGradient id="bagViolet" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#311068"/>
+              </linearGradient>
+              <linearGradient id="bagPeach" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fbcfe8"/>
+                <stop offset="100%" stop-color="#c084fc"/>
+              </linearGradient>
+            </defs>
+            
+            <path d="M115 95 C115 62, 150 62, 150 95" stroke="#93c5fd" stroke-width="3.5" fill="none"/>
+            <polygon points="95,95 168,85 182,220 82,220" fill="url(#bagBlue)" opacity="0.9"/>
+            
+            <path d="M265 65 C265 30, 305 30, 305 65" stroke="#c084fc" stroke-width="3.5" fill="none"/>
+            <polygon points="245,65 335,55 355,220 230,220" fill="url(#bagViolet)"/>
+            
+            <path d="M160 118 C160 88, 195 88, 195 118" stroke="#f5d0fe" stroke-width="4" fill="none"/>
+            <polygon points="135,118 218,110 230,220 125,220" fill="url(#bagPeach)"/>
+            
+            <path d="M215 88 C215 52, 255 52, 255 88" stroke="#f0abfc" stroke-width="4" fill="none"/>
+            <polygon points="192,88 282,78 298,220 180,220" fill="url(#bagPink)"/>
+            
+            <polygon points="282,78 308,86 322,220 298,220" fill="#581c87"/>
+            
+            <path d="M322 115 C322 88, 352 88, 352 115" stroke="#e9d5ff" stroke-width="3.5" fill="none"/>
+            <polygon points="305,115 375,108 388,220 295,220" fill="url(#bagBlue)"/>
+          </svg></div>
+      </header>
+    </div>
+
+    <main>
+      <div class="cart-heading">
+        <div>
+          <h2>Cart Items</h2>
+          <p id="itemCountText">Your selected products are listed below.</p>
+        </div><a class="continue-link" href="product_pge_updated.html">← Continue Shopping</a></div>
+      <div class="cart-layout">
+        <section class="cart-items" id="cartItems" aria-live="polite"></section>
+        <aside class="summary" id="summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+          <div class="summary-row"><span>Delivery</span><strong id="delivery">Calculated at checkout</strong></div>
+          <div class="summary-row summary-total"><span>Total</span><strong id="total">$0.00</strong></div>
+          <a class="checkout-btn" href="checkout.html">Proceed to Checkout</a>
+          <p class="checkout-note">Review your cart and complete your order details at checkout.</p>
+        </aside>
+      </div>
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <script src="site-shell.js" defer></script>
+    <script src="product-data.js" defer></script>
+    <script src="cart.js" defer></script>
+  </body>
+</html>
